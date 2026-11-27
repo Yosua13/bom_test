@@ -120,4 +120,4 @@ recording of each numbered action.
 
 ## Notes of the engineer
 
-(write here)
+B1 -> Database Startup Behavior: Server Express (app.listen) hanya dijalankan setelah connectDB() berhasil terkoneksi ke MONGO_URI. Jika koneksi awal gagal, aplikasi melakukan process.exit(1) (fail-fast) agar server tidak menerima traffic dalam kondisi tanpa database. Jika MongoDB mati di tengah jalan setelah server hidup (sesuai Skenario E2E #11), Mongoose/controller akan menangkap error dan mengembalikan { statusCode: 0, message } tanpa membuat server crash.
