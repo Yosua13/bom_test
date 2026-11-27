@@ -121,3 +121,5 @@ recording of each numbered action.
 ## Notes of the engineer
 
 B1 -> Database Startup Behavior: Server Express (app.listen) hanya dijalankan setelah connectDB() berhasil terkoneksi ke MONGO_URI. Jika koneksi awal gagal, aplikasi melakukan process.exit(1) (fail-fast) agar server tidak menerima traffic dalam kondisi tanpa database. Jika MongoDB mati di tengah jalan setelah server hidup (sesuai Skenario E2E #11), Mongoose/controller akan menangkap error dan mengembalikan { statusCode: 0, message } tanpa membuat server crash.
+
+B2 -> Mongoose Schema & Indexing: Secara default Mongoose mengubah nama koleksi menjadi bentuk jamak (`formulas`), sehingga opsi `{ collection: 'formula', versionKey: false }` ditetapkan secara eksplisit agar sesuai dengan Skenario E2E #3 (koleksi `formula` di database `bom_test`). Sub-dokumen `products` dan `materials` menggunakan `{ _id: false }` agar struktur dokumen identik dengan `docs/API_CONTRACT.md`, serta dilengkapi compound unique index `{ company_id: 1, site: 1, formula_type: 1, formula_number: 1 }` untuk mencegah race condition nomor formula ganda.
