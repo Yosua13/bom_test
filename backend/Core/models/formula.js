@@ -1,16 +1,41 @@
 'use strict';
-// Step B2 in docs/ENGINEER_TASK.md. Nothing here is implemented yet.
-//
-// Mongoose schema and model for collection 'formula'. Export the model.
-//
-// Fields:
-//   company_id, site, formula_number   String
-//   formula_type                       Number, default 0 (0 = production)
-//   description, remark, pic           String
-//   status                             Number, default 1 (0 = deleted, 1 = active)
-//   created_time                       Date
-//   products[]                         { sku, description, qty (Number), uom }
-//   materials[]                        { sku, description, qty (Number), uom }
-//
-// Add a unique index on company_id + site + formula_type + formula_number.
-// Reuse the model if it is already registered (mongoose.models.formula).
+const mongoose = require('mongoose');
+
+const itemSchema = new mongoose.Schema(
+    {
+        sku: { type: String, required: true, trim: true },
+        description: { type: String, required: true, trim: true },
+        qty: { type: Number, required: true },
+        uom: { type: String, required: true, trim: true },
+    },
+    { _id: false }
+);
+
+const formulaSchema = new mongoose.Schema(
+    {
+        company_id: { type: String, required: true, trim: true },
+        site: { type: String, required: true, trim: true },
+        formula_number: { type: String, required: true, trim: true },
+        formula_type: { type: Number, default: 0 },
+        description: { type: String, required: true, trim: true },
+        remark: { type: String, default: '' },
+        pic: { type: String, default: '' },
+        status: { type: Number, default: 1 },
+        created_time: { type: Date, default: Date.now },
+        products: { type: [itemSchema], default: [] },
+        materials: { type: [itemSchema], default: [] },
+    },
+    {
+        // Lock collection name to singular 'formula' as required by E2E scenario #3
+        collection: 'formula',
+        versionKey: false,
+    }
+);
+
+// Prevent duplicate formula numbers within the same tenant/site/type scope
+formulaSchema.index(
+    { company_id: 1, site: 1, formula_type: 1, formula_number: 1 },
+    { unique: true }
+);
+
+module.exports = mongoose.models.formula || mongoose.model('formula', formulaSchema);
