@@ -1,0 +1,19 @@
+<!--
+  Step C3 in docs/ENGINEER_TASK.md. Nothing here is implemented yet.
+
+  Suggested layout (Angular Material is already available via MaterialModule):
+    - mat-sidenav-container
+      - mat-sidenav (position end, mode over): drawer for create / edit / detail
+          - title that changes with drawerMode
+          - form: description (required), remark
+          - one editable table for products, one for materials
+            (columns: sku, description, qty, uom, action)
+          - Add Row button per table, hidden in detail mode
+          - Cancel and Save/Update buttons, Save disabled while form is invalid
+      - mat-sidenav-content: the list page
+          - search card: formula number, description, Search, Reset, Create Formula
+          - pager: "from - to of total" with previous and next buttons
+          - table: time, formula no, description, remark, pic, action
+          - action column: detail, edit, delete buttons
+          - empty state text when the list has no rows
+-->

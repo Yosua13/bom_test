@@ -1,0 +1,11 @@
+services:
+  mongo:
+    image: mongo:7
+    container_name: bom-test-mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - bom-test-mongo-data:/data/db
+
+volumes:
+  bom-test-mongo-data:
