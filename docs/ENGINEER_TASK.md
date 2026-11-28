@@ -133,3 +133,8 @@ B3 -> Business Logic, Validation & Regex Safety:
 B4 & B5 -> Routing & Request Duration Logging:
 - Seluruh aksi (`create-formula`, `get-formula-list`, `get-formula-detail`, `update-formula`) diekspos sebagai endpoint `POST` di bawah prefix `/core/bill-of-material` sesuai konvensi arsitektur project.
 - Implementasi Optional Extra #3: Menambahkan middleware pada router `bill_of_material` menggunakan event `res.on('finish')` untuk mencatat nama aksi dan durasi eksekusi request dalam milidetik (`[BOM] action=<action> duration=<ms>ms`).
+
+
+
+
+C5 -> MainConfigService Helpers: `showSnackBarImage` mendukung pesan bertipe `string` maupun `string[]` (sesuai kontrak API) serta memanfaatkan class `.snack-success` dan `.snack-error` yang sudah tersedia di `styles.css`. `confirmModal` dibungkus dalam `Promise.resolve(window.confirm(...))` agar konsisten digunakan dengan `async/await` pada proses Create, Update, dan Delete.
