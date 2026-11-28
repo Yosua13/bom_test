@@ -129,3 +129,7 @@ B3 -> Business Logic, Validation & Regex Safety:
 - Pencarian `formula_number` dan `description` di-sanitasi menggunakan fungsi `escapeRegex()` sebelum dimasukkan ke `$regex` agar karakter khusus seperti `(` atau `*` tidak memicu `RegExp SyntaxError`.
 - Pengecekan `mongoose.connection.readyState !== 1` (`ensureDbConnected`) ditambahkan sebelum eksekusi query agar ketika MongoDB dimatikan saat aplikasi berjalan (Skenario E2E #11), API langsung mengembalikan `{ statusCode: 0, message }` tanpa menunggu buffer timeout Mongoose (10 detik).
 - Validasi tambahan (Optional Extra #1): Menolak duplikasi SKU (case-insensitive) di dalam array `products` maupun `materials` pada satu formula.
+
+B4 & B5 -> Routing & Request Duration Logging:
+- Seluruh aksi (`create-formula`, `get-formula-list`, `get-formula-detail`, `update-formula`) diekspos sebagai endpoint `POST` di bawah prefix `/core/bill-of-material` sesuai konvensi arsitektur project.
+- Implementasi Optional Extra #3: Menambahkan middleware pada router `bill_of_material` menggunakan event `res.on('finish')` untuk mencatat nama aksi dan durasi eksekusi request dalam milidetik (`[BOM] action=<action> duration=<ms>ms`).
