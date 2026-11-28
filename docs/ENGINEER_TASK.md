@@ -140,3 +140,9 @@ B4 & B5 -> Routing & Request Duration Logging:
 C5 -> MainConfigService Helpers: `showSnackBarImage` mendukung pesan bertipe `string` maupun `string[]` (sesuai kontrak API) serta memanfaatkan class `.snack-success` dan `.snack-error` yang sudah tersedia di `styles.css`. `confirmModal` dibungkus dalam `Promise.resolve(window.confirm(...))` agar konsisten digunakan dengan `async/await` pada proses Create, Update, dan Delete.
 
 C1 -> BillOfMaterialService Abstraction: Seluruh komunikasi HTTP ke backend `/core/bill-of-material/<action>` dipusatkan di `BillOfMaterialService` menggunakan `API_URL` dari `MainConfigService` dan header `Content-Type: application/json`, sehingga komponen tetap bersih dari ketergantungan langsung pada `HttpClient`.
+
+C2 -> Component State, Reactive Forms & Extras:
+- Menggunakan `MatTableDataSource<FormGroup>` untuk baris dinamis `products` dan `materials` agar perubahan per-baris tervalidasi secara reaktif.
+- Menyediakan getter `validationError` dan `isFormValid` yang memeriksa kelengkapan field, `qty > 0`, serta menolak duplikasi SKU dalam satu formula di sisi frontend (Optional Extra #1).
+- Menambahkan aksi `duplicateFormula(element)` yang membuka drawer dalam mode `create` dengan menyalin data dari baris formula yang dipilih (Optional Extra #2).
+- Saat membuka mode `edit` atau `detail`, komponen juga memanggil `getFormulaDetail` untuk menyinkronkan data terbaru dari server.
