@@ -146,3 +146,7 @@ C2 -> Component State, Reactive Forms & Extras:
 - Menyediakan getter `validationError` dan `isFormValid` yang memeriksa kelengkapan field, `qty > 0`, serta menolak duplikasi SKU dalam satu formula di sisi frontend (Optional Extra #1).
 - Menambahkan aksi `duplicateFormula(element)` yang membuka drawer dalam mode `create` dengan menyalin data dari baris formula yang dipilih (Optional Extra #2).
 - Saat membuka mode `edit` atau `detail`, komponen juga memanggil `getFormulaDetail` untuk menyinkronkan data terbaru dari server.
+
+C3 -> UI Layout & Visual Reference Alignment:
+- Tampilan halaman list dan drawer dibangun menggunakan Angular Material (`mat-sidenav`, `mat-table`, `mat-form-field`) dengan skema warna header tabel `#15657d` dan tombol `#09afdf` mengikuti referensi `docs/UI_1.png` dan `docs/UI_2.jpg`.
+- Pada mode `detail`, seluruh input di-disable dan tombol `Add Row`, kolom `Action` hapus baris, serta tombol `Create/Update` disembunyikan sehingga formulir sepenuhnya bersifat read-only.
