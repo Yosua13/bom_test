@@ -1,8 +1,17 @@
-// Step C4 in docs/ENGINEER_TASK.md. Nothing here is implemented yet.
-//
-// NgModule BillOfMaterialModule:
-//   - declarations: BillOfMaterialComponent
-//   - imports: CommonModule, ReactiveFormsModule, BillOfMaterialRoutingModule,
-//     MaterialModule (from '../../material.module')
-//
-// Then register the lazy route in src/app/app-routing.module.ts.
+import { NgModule } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { ReactiveFormsModule } from '@angular/forms';
+import { MaterialModule } from '../../material.module';
+import { BillOfMaterialRoutingModule } from './bill-of-material-routing.module';
+import { BillOfMaterialComponent } from './bill-of-material.component';
+
+@NgModule({
+    declarations: [BillOfMaterialComponent],
+    imports: [
+        CommonModule,
+        ReactiveFormsModule,
+        BillOfMaterialRoutingModule,
+        MaterialModule,
+    ],
+})
+export class BillOfMaterialModule { }
