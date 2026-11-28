@@ -138,3 +138,5 @@ B4 & B5 -> Routing & Request Duration Logging:
 
 
 C5 -> MainConfigService Helpers: `showSnackBarImage` mendukung pesan bertipe `string` maupun `string[]` (sesuai kontrak API) serta memanfaatkan class `.snack-success` dan `.snack-error` yang sudah tersedia di `styles.css`. `confirmModal` dibungkus dalam `Promise.resolve(window.confirm(...))` agar konsisten digunakan dengan `async/await` pada proses Create, Update, dan Delete.
+
+C1 -> BillOfMaterialService Abstraction: Seluruh komunikasi HTTP ke backend `/core/bill-of-material/<action>` dipusatkan di `BillOfMaterialService` menggunakan `API_URL` dari `MainConfigService` dan header `Content-Type: application/json`, sehingga komponen tetap bersih dari ketergantungan langsung pada `HttpClient`.
