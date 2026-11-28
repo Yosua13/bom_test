@@ -150,3 +150,5 @@ C2 -> Component State, Reactive Forms & Extras:
 C3 -> UI Layout & Visual Reference Alignment:
 - Tampilan halaman list dan drawer dibangun menggunakan Angular Material (`mat-sidenav`, `mat-table`, `mat-form-field`) dengan skema warna header tabel `#15657d` dan tombol `#09afdf` mengikuti referensi `docs/UI_1.png` dan `docs/UI_2.jpg`.
 - Pada mode `detail`, seluruh input di-disable dan tombol `Add Row`, kolom `Action` hapus baris, serta tombol `Create/Update` disembunyikan sehingga formulir sepenuhnya bersifat read-only.
+
+C4 -> Feature Module & Lazy Routing: `BillOfMaterialModule` di-bundle secara terpisah (lazy-loaded chunk) pada path `/OMS/bill-of-material` dengan default redirect dari `''`, sehingga waktu muat awal aplikasi utama tetap ringan dan terisolasi per modul fitur.
